@@ -146,8 +146,38 @@ function field(k,q,type='textarea'){const w=node('div','','journey-field'),label
 function sidebar(){const rail=$('sections');rail.replaceChildren();function link(i){const b=btn(title(pages[i]),()=>{go(i);if(screen.matches)$('rail').open=false;});if(i===current)b.setAttribute('aria-current','page');return b;}rail.append(link(0),link(1));modules.forEach(([label],j)=>{const d=node('details','','module-group'),s=node('summary',(j+1)+' · '+label.slice(3)),g=node('div','','chapter-links');d.open=pages[current].module===j+1;pages.forEach((v,i)=>{if(v.module===j+1)g.append(link(i));});d.append(s,g);rail.append(d);});rail.append(link(end-1),link(end),link(saved));}
 function chapterContent(body,p){const grid=node('div','',p.type==='capstone'?'':'takeaways');p.takeaways.forEach(([h,d])=>{const box=node('article','','takeaway');box.append(node('h4',h),node('p',d));grid.append(box);});body.append(grid);const raf=node('section','','reflection');raf.append(node('h4',p.type==='capstone'?'My capstone reflection':'My reflection'));p.prompts.forEach((q,j)=>raf.append(field(p.i+'-'+j,q)));raf.append(node('small','Your answers stay in this browser and are included in your personal PDF.'));body.append(raf);}
 function placeBadge(el,r){[el.style.left,el.style.top,el.style.width,el.style.height]=r.map(n=>n+"%");}
+// Aggregate visits and section entries only. Reflections stay in this browser.
+let trackedMarketingPage=false, previousMarketingSection=null;
+function trackMarketingSection(p){
+ try {
+  if(location.hostname!=='digitalcertificates-escp.github.io'||window.top!==window||
+     navigator.globalPrivacyControl||navigator.doNotTrack==='1'||navigator.webdriver)return;
+  const query=new URLSearchParams(location.search);
+  function send(path,title,event){
+   const params=new URLSearchParams({p:path,t:title,rnd:Math.random().toString(36).slice(2,10)});
+   if(event)params.set('e','true');
+   if(query.get('utm_campaign')==='christmas_2026'&&query.get('utm_source')==='email'&&query.get('utm_medium')==='newsletter'){
+    params.set('q','?utm_source=email&utm_medium=newsletter&utm_campaign=christmas_2026');
+    params.set('r','Christmas 2026 email');
+   }
+   const pixel=new Image();
+   pixel.referrerPolicy='no-referrer';
+   pixel.src='https://lanaeee.goatcounter.com/count?'+params;
+  }
+  if(!trackedMarketingPage){
+   trackedMarketingPage=true;
+   send('/ai-data-marketing-leaders','Data and AI for Marketing Leaders Learning Playbook',false);
+  }
+  const section=Number.isInteger(p.module)&&p.module>=1&&p.module<=5?'module-'+p.module:p.type==='capstone'?'capstone-view':null;
+  if(section&&section!==previousMarketingSection){
+   send('ai-data-marketing-leaders-'+section,'Marketing Leaders · '+(p.module?'Module '+p.module:'Capstone'),true);
+  }
+  previousMarketingSection=section;
+ } catch { /* Analytics must not interrupt reading or saving. */ }
+}
 function render(){
  const p=pages[current], head=node('header','','folio-head'),body=node('div','','folio-body'),folio=node('div','','folio');
+ trackMarketingSection(p);
  if(p.type==='cover'||p.type==='journey'){
    const art=node('div','','original-art'), ix=p.type==='cover'?0:1;
    art.append(image(pics[ix],'','art'),node('p',frontText[ix],'sr-only'));
