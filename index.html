@@ -154,7 +154,7 @@ function render(){
        const link=ext(modules[i%modules.length][2].replace(' LinkedIn','')+' on LinkedIn',url);
        link.className='art-hotspot';placeBadge(link,[x1,y1,x2-x1,y2-y1]);art.append(link);
      });
-     const nav=node('nav','','front-shortcuts');nav.setAttribute('aria-label','Open a module');modules.forEach(([label],j)=>nav.append(btn(label,()=>go(pages.findIndex(p=>p.module===j+1)))));body.append(nav,btn('Capstone reflection',()=>go(end-1),'cta'));
+     body.append(btn('Capstone reflection',()=>go(end-1),'cta'));
    }
  }else{
    head.append(node('p',p.module?'Module '+p.module+' · '+p.num:p.type==='capstone'?'Capstone project':'Data and AI for Marketing Leaders','eyebrow'),node('h3',p.title));folio.append(head);
