@@ -112,12 +112,6 @@ button,select{font:inherit;min-height:42px;padding:.42rem .68rem;border-radius:.
 .closing-cta{padding:2.6cqw 3cqw;background:#f5f0fb;color:#240085;display:grid;gap:1cqw}
 .closing-cta strong{font-size:clamp(9px,1.75cqw,13px);letter-spacing:.065em}
 .closing-cta a{font-weight:730}
-.playbook-feedback{margin:0;padding:1.15rem 6%;border-top:1px solid #e7d8a2;background:#fff9e6;color:#221648}
-.playbook-feedback h3{margin:0 0 .45rem;font-size:clamp(1rem,3cqw,1.3rem);line-height:1.3;color:#321b69}
-.playbook-feedback p{margin:0 0 .65rem;font-size:.95rem;line-height:1.45}
-.playbook-feedback a{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .8rem;border-radius:.5rem;background:#240085;color:white;font-weight:650;text-decoration:none}
-.playbook-feedback a:hover{background:#391676}.playbook-feedback a:focus-visible{outline:2px solid #6746b2;outline-offset:3px}
-.playbook-feedback a{background:transparent;color:#321b69;min-height:44px;padding:.2rem 0;text-decoration:underline;text-underline-offset:.18em}.playbook-feedback a:hover{background:transparent;color:#150944}
 </style></head><body>
 <header><div class="wrap mast"><div><p class="eyebrow">Data and AI for Marketing Leaders</p><h1>My Learning Playbook</h1></div>
 <div class="top-tools"><button id="resume" type="button" disabled>Go to bookmark</button><button id="downloadPdf" class="cta" type="button">Download saved learning (PDF)</button></div></div></header>
@@ -183,13 +177,6 @@ function render(){
    const action=node('div','','closing-cta');
    action.append(node('strong','KEEP LEARNING WITH ESCP'),ext('Discover our online certificates ↗','https://escp.eu/executive-education/online-certificate-programmes'));
    body.append(action);
-  const feedbackCard=document.createElement('section'),feedbackTitle=document.createElement('h3'),feedbackText=document.createElement('p'),feedbackEmail=document.createElement('a');
-  feedbackCard.className='playbook-feedback';feedbackCard.setAttribute('aria-labelledby','playbook-feedback-title');
-  feedbackTitle.id='playbook-feedback-title';feedbackTitle.textContent='Lan-Anh PHAM VU';
-  feedbackText.textContent='Digital Learning and EdTech Officer';
-  feedbackEmail.textContent='lphamvu@escp.eu';feedbackEmail.href='mailto:lphamvu@escp.eu?subject=Data%20and%20AI%20for%20Marketing%20Leaders%20Learning%20Playbook%20feedback';
-  feedbackCard.append(feedbackTitle,feedbackText,feedbackEmail);body.append(feedbackCard);
-
  }else{
    head.append(node('p',p.module?'Module '+p.module+' · '+p.num:p.type==='capstone'?'Capstone project':'Data and AI for Marketing Leaders','eyebrow'),node('h3',p.title));folio.append(head);
  }
